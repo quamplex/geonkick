@@ -2158,3 +2158,34 @@ void DspProxy::pasteOscillator(int oscillatorIndex)
                 notifyUpdateGui();
         }
 }
+
+void DspProxy::copyLayer()
+{
+        auto state = getPercussionState();
+        if (state) {
+                clipboardLayerIndex = layer();
+                state->setCurrentLayer(clipboardLayerIndex);
+                clipboardLayer = std::move(state);
+        }
+}
+
+void DspProxy::pasteLayer()
+{
+        if (!clipboardLayer)
+                return;
+
+        const auto targetLayer = layer();
+        clipboardLayer->setCurrentLayer(clipboardLayerIndex);
+        for (int i = 0; i < GKICK_OSC_GROUP_SIZE; i++) {
+                if (const auto* oscillator = clipboardLayer->getConstOscillator(i))
+                        setOscillatorState(targetLayer,
+                                           static_cast<OscillatorType>(i),
+                                           *oscillator);
+        }
+
+        enableLayer(targetLayer, clipboardLayer->isLayerEnabled(clipboardLayerIndex));
+        setLayerAmplitude(targetLayer,
+                          clipboardLayer->getLayerAmplitude(clipboardLayerIndex));
+        notifyKitUpdated();
+        notifyUpdateGui();
+}

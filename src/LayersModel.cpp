@@ -62,4 +62,7 @@ void LayersModel::setCurrentLayer(size_t index)
 
         dspProxy->setLayer(static_cast<DspProxy::Layer>(index));
         action currentLayerChanged(index);
+
+        for (size_t i = 0; i < layersList.size(); i++)
+                action layersList[i]->activated(i == index);
 }

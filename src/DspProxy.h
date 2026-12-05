@@ -272,6 +272,8 @@ class DspProxy : public RkObject {
   void setLayer(Layer layer);
   Layer layer() const;
   DspLayerProxy* layer(size_t index) const;
+  void copyLayer();
+  void pasteLayer();
   bool setLayerAmplitude(Layer layer, double amplitude);
   double getLayerAmplitude(Layer layer) const;
   bool enableLayer(Layer layer, bool enable = true);
@@ -427,6 +429,8 @@ private:
   std::string kitAuthor;
   std::string kitUrl;
   std::unique_ptr<PercussionState> clipboardPercussion;
+  std::unique_ptr<PercussionState> clipboardLayer;
+  Layer clipboardLayerIndex{Layer::Layer1};
 
   /**
    * Current working paths for entire application.

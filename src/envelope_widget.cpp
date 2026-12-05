@@ -30,14 +30,36 @@
 #include "GeonkickModel.h"
 #include "OscillatorModel.h"
 #include "GeonkickConfig.h"
+#include "LayerModel.h"
+#include "LayersModel.h"
 
+#include "RkImage.h"
 #include "RkContainer.h"
 #include "RkLabel.h"
+
+#include <algorithm>
 
 RK_DECLARE_IMAGE_RC(separator);
 RK_DECLARE_IMAGE_RC(bezier_mode_button);
 RK_DECLARE_IMAGE_RC(bezier_mode_button_on);
 RK_DECLARE_IMAGE_RC(bezier_mode_button_hover);
+RK_DECLARE_IMAGE_RC(copy_button_small);
+RK_DECLARE_IMAGE_RC(copy_button_small_hover);
+RK_DECLARE_IMAGE_RC(copy_button_small_on);
+RK_DECLARE_IMAGE_RC(paste_button_small);
+RK_DECLARE_IMAGE_RC(paste_button_small_hover);
+RK_DECLARE_IMAGE_RC(paste_button_small_on);
+#ifndef GEONKICK_BASIC_VERSION
+RK_DECLARE_IMAGE_RC(layer1_button);
+RK_DECLARE_IMAGE_RC(layer1_button_hover);
+RK_DECLARE_IMAGE_RC(layer1_button_on);
+RK_DECLARE_IMAGE_RC(layer2_button);
+RK_DECLARE_IMAGE_RC(layer2_button_hover);
+RK_DECLARE_IMAGE_RC(layer2_button_on);
+RK_DECLARE_IMAGE_RC(layer3_button);
+RK_DECLARE_IMAGE_RC(layer3_button_hover);
+RK_DECLARE_IMAGE_RC(layer3_button_on);
+#endif // GEONKICK_BASIC_VERSION
 
 EnvelopeWidget::EnvelopeWidget(GeonkickWidget *parent, GeonkickModel *model)
         : GeonkickWidget(parent)
@@ -94,12 +116,22 @@ void EnvelopeWidget::createButtomMenu()
 {
         auto buttomAreaWidget = new GeonkickWidget(drawArea);
         buttomAreaWidget->setBackgroundColor(40, 40, 40);
+#ifndef GEONKICK_BASIC_VERSION
+        const auto layerCount = geonkickModel->layers()->layers().size();
+        buttomAreaWidget->setFixedSize(24 * (1 + layerCount) + 2 * 22 + 10
+                                       + 2 * (layerCount + 5), 20);
+#else
         buttomAreaWidget->setFixedSize(25, 20);
+#endif // GEONKICK_BASIC_VERSION
         buttomAreaWidget->setPosition(55 + drawArea->x(),
                                       drawArea->y() + drawArea->height() - buttomAreaWidget->height() - 6);
 
         auto menuContainer = new RkContainer(buttomAreaWidget);
+        menuContainer->setSpacing(2);
         createBezierModeControls(buttomAreaWidget, menuContainer);
+#ifndef GEONKICK_BASIC_VERSION
+        createLayersControls(buttomAreaWidget, menuContainer);
+#endif // GEONKICK_BASIC_VERSION
         buttomAreaWidget->show();
 }
 
@@ -128,6 +160,96 @@ void EnvelopeWidget::createBezierModeControls(GeonkickWidget* widget, RkContaine
 
         container->addWidget(bezierModeButton);
 }
+
+#ifndef GEONKICK_BASIC_VERSION
+void EnvelopeWidget::createLayersControls(GeonkickWidget* widget,
+                                          RkContainer *container)
+{
+        struct ButtonImage {
+                RkImage normal;
+                RkImage hover;
+                RkImage pressed;
+        };
+
+        const std::vector<ButtonImage> buttonImages {
+                {RK_RC_IMAGE(layer1_button),
+                 RK_RC_IMAGE(layer1_button_hover),
+                 RK_RC_IMAGE(layer1_button_on)},
+                {RK_RC_IMAGE(layer2_button),
+                 RK_RC_IMAGE(layer2_button_hover),
+                 RK_RC_IMAGE(layer2_button_on)},
+                {RK_RC_IMAGE(layer3_button),
+                 RK_RC_IMAGE(layer3_button_hover),
+                 RK_RC_IMAGE(layer3_button_on)}};
+
+        auto* layersModel = geonkickModel->layers();
+        const auto layerCount = std::min(buttonImages.size(),
+                                         layersModel->layers().size());
+
+        container->addSpace(5);
+        for (size_t i = 0; i < layerCount; i++) {
+                auto layerButton = new GeonkickButton(widget);
+                layerButton->setSize(24, 18);
+                layerButton->setPressed(layersModel->currentLayer() == i);
+                const auto& buttonImage = buttonImages[i];
+                layerButton->setImage(buttonImage.normal,
+                                      RkButton::State::Unpressed);
+                layerButton->setImage(buttonImage.hover,
+                                      RkButton::State::UnpressedHover);
+                layerButton->setImage(buttonImage.pressed,
+                                      RkButton::State::Pressed);
+                container->addWidget(layerButton);
+                RK_ACT_BIND(layerButton,
+                            pressed,
+                            RK_ACT_ARGS(),
+                            layersModel,
+                            setCurrentLayer(i));
+                RK_ACT_BIND(layersModel->layers()[i],
+                            activated,
+                            RK_ACT_ARGS(bool b),
+                            layerButton,
+                            setPressed(b));
+        }
+
+        container->addSpace(5);
+
+        auto copyLayerButton = new GeonkickButton(widget);
+        copyLayerButton->setType(RkButton::ButtonType::ButtonPush);
+        copyLayerButton->setFixedSize(22, 13);
+        copyLayerButton->setImage(RK_RC_IMAGE(copy_button_small),
+                                  RkButton::State::Unpressed);
+        copyLayerButton->setImage(RK_RC_IMAGE(copy_button_small_hover),
+                                  RkButton::State::UnpressedHover);
+        copyLayerButton->setImage(RK_RC_IMAGE(copy_button_small_hover),
+                                  RkButton::State::PressedHover);
+        copyLayerButton->setImage(RK_RC_IMAGE(copy_button_small_on),
+                                  RkButton::State::Pressed);
+        container->addWidget(copyLayerButton);
+        RK_ACT_BIND(copyLayerButton,
+                    pressed,
+                    RK_ACT_ARGS(),
+                    dspProxy,
+                    copyLayer());
+
+        auto pasteLayerButton = new GeonkickButton(widget);
+        pasteLayerButton->setType(RkButton::ButtonType::ButtonPush);
+        pasteLayerButton->setFixedSize(22, 13);
+        pasteLayerButton->setImage(RK_RC_IMAGE(paste_button_small),
+                                   RkButton::State::Unpressed);
+        pasteLayerButton->setImage(RK_RC_IMAGE(paste_button_small_hover),
+                                   RkButton::State::UnpressedHover);
+        pasteLayerButton->setImage(RK_RC_IMAGE(paste_button_small_hover),
+                                   RkButton::State::PressedHover);
+        pasteLayerButton->setImage(RK_RC_IMAGE(paste_button_small_on),
+                                   RkButton::State::Pressed);
+        container->addWidget(pasteLayerButton);
+        RK_ACT_BIND(pasteLayerButton,
+                    pressed,
+                    RK_ACT_ARGS(),
+                    dspProxy,
+                    pasteLayer());
+}
+#endif // GEONKICK_BASIC_VERSION
 
 void EnvelopeWidget::createPointInfoLabel()
 {

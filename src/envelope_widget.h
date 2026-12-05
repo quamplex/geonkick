@@ -53,7 +53,12 @@ protected:
         Envelope* getEnvelope(Envelope::Category category);
         void updateInstrumentWaveform(std::shared_ptr<RkImage> waveformImage);
         void createButtomMenu();
-        void createBezierModeControls(GeonkickWidget* widget, RkContainer *container);
+        void createBezierModeControls(GeonkickWidget* widget,
+                                      RkContainer *container);
+#ifndef GEONKICK_BASIC_VERSION
+        void createLayersControls(GeonkickWidget* widget,
+                                  RkContainer *container);
+#endif // GEONKICK_BASIC_VERSION
         void createZoomInfoLabel();
         void createPointInfoLabel();
         void enableBezierMode(bool b = true);

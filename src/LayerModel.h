@@ -46,6 +46,10 @@ class LayerModel: public AbstractModel
                     limiterUpdated(double value),
                     RK_ARG_TYPE(double),
                     RK_ARG_VAL(value));
+        RK_DECL_ACT(activated,
+                    activated(bool b),
+                    RK_ARG_TYPE(bool),
+                    RK_ARG_VAL(b));
 
  private:
         DspLayerProxy *dspProxy;
