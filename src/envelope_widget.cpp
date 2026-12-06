@@ -43,6 +43,14 @@ RK_DECLARE_IMAGE_RC(separator);
 RK_DECLARE_IMAGE_RC(bezier_mode_button);
 RK_DECLARE_IMAGE_RC(bezier_mode_button_on);
 RK_DECLARE_IMAGE_RC(bezier_mode_button_hover);
+RK_DECLARE_IMAGE_RC(snap_mode);
+RK_DECLARE_IMAGE_RC(snap_mode_hover);
+RK_DECLARE_IMAGE_RC(snap_mode_on);
+RK_DECLARE_IMAGE_RC(snap_mode_on_hover);
+RK_DECLARE_IMAGE_RC(grid_mode_time);
+RK_DECLARE_IMAGE_RC(grid_mode_time_hover);
+RK_DECLARE_IMAGE_RC(grid_mode_tempo);
+RK_DECLARE_IMAGE_RC(grid_mode_tempo_hover);
 RK_DECLARE_IMAGE_RC(copy_button_small);
 RK_DECLARE_IMAGE_RC(copy_button_small_hover);
 RK_DECLARE_IMAGE_RC(copy_button_small_on);
@@ -65,6 +73,9 @@ EnvelopeWidget::EnvelopeWidget(GeonkickWidget *parent, GeonkickModel *model)
         : GeonkickWidget(parent)
         , drawArea{nullptr}
         , bezierModeButton {nullptr}
+        , snapModeButton{nullptr}
+        , gridModeButton{nullptr}
+        , envelopePathLabel{nullptr}
         , geonkickModel{model}
         , dspProxy{geonkickModel->getDspProxy()}
         , oscillators{geonkickModel->getOscillatorModels()}
@@ -74,6 +85,13 @@ EnvelopeWidget::EnvelopeWidget(GeonkickWidget *parent, GeonkickModel *model)
         // Create drawing area.
         drawArea = new EnvelopeWidgetDrawingArea(this, dspProxy);
         auto rect = drawArea->getDrawingArea();
+
+        // Refresh the drawing area when the host tempo changes.
+        RK_ACT_BIND(geonkickModel,
+                    tempoChanged,
+                    RK_ACT_ARGS(double tempo),
+                    this,
+                    onTempoChanged(tempo));
 
         // Oscillator1 envelope
         auto oscillator = oscillators[static_cast<int>(OscillatorModel::Type::Oscillator1)];
@@ -101,7 +119,10 @@ EnvelopeWidget::EnvelopeWidget(GeonkickWidget *parent, GeonkickModel *model)
         generalEnvelope->setCategory(Envelope::Category::InstrumentGlobal);
         envelopes.insert({static_cast<int>(Envelope::Category::InstrumentGlobal),
                         std::move(generalEnvelope)});
-        createButtomMenu();
+
+        createLeftButtomMenu();
+        createRightButtomMenu();
+
         showEnvelope(Envelope::Category::InstrumentGlobal, Envelope::Type::Amplitude);
         RK_ACT_BIND(viewState(), envelopeChanged,
                     RK_ACT_ARGS(Envelope::Category category, Envelope::Type envelope),
@@ -112,26 +133,59 @@ EnvelopeWidget::EnvelopeWidget(GeonkickWidget *parent, GeonkickModel *model)
         drawArea->show();
 }
 
-void EnvelopeWidget::createButtomMenu()
+EnvelopeWidget::~EnvelopeWidget()
+{
+        geonkickModel->startReadTempo(false);
+}
+
+void EnvelopeWidget::createLeftButtomMenu()
 {
         auto buttomAreaWidget = new GeonkickWidget(drawArea);
-        buttomAreaWidget->setBackgroundColor(40, 40, 40);
-#ifndef GEONKICK_BASIC_VERSION
-        const auto layerCount = geonkickModel->layers()->layers().size();
-        buttomAreaWidget->setFixedSize(24 * (1 + layerCount) + 2 * 22 + 10
-                                       + 2 * (layerCount + 5), 20);
-#else
-        buttomAreaWidget->setFixedSize(25, 20);
-#endif // GEONKICK_BASIC_VERSION
+        buttomAreaWidget->setSize(334, 25);
+        buttomAreaWidget->setBackgroundColor(RkColor(40, 40, 40, 0));
         buttomAreaWidget->setPosition(55 + drawArea->x(),
-                                      drawArea->y() + drawArea->height() - buttomAreaWidget->height() - 6);
+                                           drawArea->y()
+                                           + drawArea->height()
+                                           - buttomAreaWidget->height() - 4);
 
         auto menuContainer = new RkContainer(buttomAreaWidget);
+        menuContainer->addSpace(5);
         menuContainer->setSpacing(2);
         createBezierModeControls(buttomAreaWidget, menuContainer);
 #ifndef GEONKICK_BASIC_VERSION
         createLayersControls(buttomAreaWidget, menuContainer);
 #endif // GEONKICK_BASIC_VERSION
+
+        menuContainer->addSpace(2);
+        envelopePathLabel = new RkLabel(buttomAreaWidget);
+        envelopePathLabel->setBackgroundColor(buttomAreaWidget->background());
+        envelopePathLabel->setTextColor({180, 180, 180});
+        envelopePathLabel->setFixedSize(150, 16);
+        menuContainer->addWidget(envelopePathLabel);
+        envelopePathLabel->show();
+
+        buttomAreaWidget->show();
+}
+
+void EnvelopeWidget::createRightButtomMenu()
+{
+        auto buttomAreaWidget = new GeonkickWidget(drawArea);
+        buttomAreaWidget->setSize(68, 25);
+        buttomAreaWidget->setBackgroundColor(RkColor(40, 40, 40, 0));
+        buttomAreaWidget->setPosition(drawArea->width() - 250,
+                                      drawArea->height()
+                                      - buttomAreaWidget->height() - 4);
+
+        auto menuContainer = new RkContainer(buttomAreaWidget);
+        menuContainer->setSpacing(2);
+        createSnapModeControls(buttomAreaWidget, menuContainer);
+        createGridModeControls(buttomAreaWidget, menuContainer);
+
+        const GeonkickConfig settings(false);
+        snapModeButton->setPressed(settings.isSnapModeEnabled());
+        gridModeButton->setPressed(settings.isGridTempoMode());
+        updateGridModeControls();
+
         buttomAreaWidget->show();
 }
 
@@ -251,6 +305,48 @@ void EnvelopeWidget::createLayersControls(GeonkickWidget* widget,
 }
 #endif // GEONKICK_BASIC_VERSION
 
+void EnvelopeWidget::createSnapModeControls(GeonkickWidget* widget, RkContainer *container)
+{
+        snapModeButton = new GeonkickButton(widget);
+        snapModeButton->setSize(30, 18);
+        snapModeButton->setCheckable(true);
+        snapModeButton->setImage(RK_RC_IMAGE(snap_mode),
+                                 RkButton::State::Unpressed);
+        snapModeButton->setImage(RK_RC_IMAGE(snap_mode_hover),
+                                 RkButton::State::UnpressedHover);
+        snapModeButton->setImage(RK_RC_IMAGE(snap_mode_on),
+                                 RkButton::State::Pressed);
+        snapModeButton->setImage(RK_RC_IMAGE(snap_mode_on_hover),
+                                 RkButton::State::PressedHover);
+        RK_ACT_BIND(snapModeButton,
+                    toggled,
+                    RK_ACT_ARGS(bool enabled),
+                    this,
+                    onSnapModeChanged(enabled));
+        container->addWidget(snapModeButton);
+}
+
+void EnvelopeWidget::createGridModeControls(GeonkickWidget* widget, RkContainer *container)
+{
+        gridModeButton = new GeonkickButton(widget);
+        gridModeButton->setSize(30, 18);
+        gridModeButton->setCheckable(true);
+        gridModeButton->setImage(RK_RC_IMAGE(grid_mode_time),
+                                  RkButton::State::Unpressed);
+        gridModeButton->setImage(RK_RC_IMAGE(grid_mode_tempo),
+                                  RkButton::State::Pressed);
+        gridModeButton->setImage(RK_RC_IMAGE(grid_mode_time_hover),
+                                  RkButton::State::UnpressedHover);
+        gridModeButton->setImage(RK_RC_IMAGE(grid_mode_tempo_hover),
+                                  RkButton::State::PressedHover);
+        RK_ACT_BIND(gridModeButton,
+                    toggled,
+                    RK_ACT_ARGS(bool pressed),
+                    this,
+                    onGridModeChanged(pressed));
+        container->addWidget(gridModeButton);
+}
+
 void EnvelopeWidget::createPointInfoLabel()
 {
         auto pointInfoLabel = new RkLabel(drawArea);
@@ -295,6 +391,9 @@ void EnvelopeWidget::showEnvelope(Envelope::Category category, Envelope::Type ty
         if (auto envelope = getEnvelope(category); envelope) {
                 envelope->setType(type);
                 drawArea->setEnvelope(envelope);
+                if (envelopePathLabel)
+                        envelopePathLabel->setText(drawArea->getEnvStateText());
+                updateGridModeControls();
         }
 }
 
@@ -307,6 +406,8 @@ void EnvelopeWidget::updateGui()
 {
         for (const auto &envelope: envelopes)
                 envelope.second->updateEnvelope();
+        if (envelopePathLabel && drawArea->getEnvelope())
+                envelopePathLabel->setText(drawArea->getEnvStateText());
         drawArea->update();
 }
 
@@ -326,4 +427,41 @@ void EnvelopeWidget::enableBezierMode(bool b)
 {
         GeonkickConfig().setBezierMode(b);
         drawArea->setBezierMode(b);
+}
+
+void EnvelopeWidget::onGridModeChanged(bool tempoMode)
+{
+        if (auto envelope = drawArea->getEnvelope(); envelope)
+                envelope->setGridMode(tempoMode ? Envelope::GridMode::Tempo : Envelope::GridMode::Time);
+        GeonkickConfig().setGridTempoMode(tempoMode);
+        updateGridModeControls();
+        drawArea->update();
+}
+
+void EnvelopeWidget::onSnapModeChanged(bool enabled)
+{
+        GEONKICK_LOG_INFO("onSnapModeChanged:" << enabled);
+        if (auto envelope = drawArea->getEnvelope(); envelope)
+                envelope->setSnapEnabled(enabled);
+        GeonkickConfig().setSnapModeEnabled(enabled);
+}
+
+void EnvelopeWidget::updateGridModeControls()
+{
+        const auto envelope = drawArea->getEnvelope();
+        const bool tempoMode = gridModeButton && gridModeButton->isPressed();
+        const bool snapEnabled = snapModeButton && snapModeButton->isPressed();
+        if (envelope) {
+                envelope->setGridMode(tempoMode ? Envelope::GridMode::Tempo : Envelope::GridMode::Time);
+                envelope->setSnapEnabled(snapEnabled);
+                envelope->setTempo(dspProxy->getTempo());
+        }
+        geonkickModel->startReadTempo(tempoMode);
+}
+
+void EnvelopeWidget::onTempoChanged(double tempo)
+{
+        if (auto envelope = drawArea->getEnvelope(); envelope)
+                envelope->setTempo(tempo);
+        drawArea->update();
 }

@@ -1243,12 +1243,6 @@ int DspProxy::getSampleRate() const
         return sample_rate;
 }
 
-// This function is called only from the audio thread.
-void DspProxy::setKeyPressed(bool b, int note, int velocity)
-{
-        geonkick_key_pressed(geonkickDsp, b, note, velocity);
-}
-
 void DspProxy::playKick(int id)
 {
         if (id < 0)
@@ -1261,9 +1255,31 @@ void DspProxy::playSamplePreview()
         geonkick_play_sample_preview(geonkickDsp);
 }
 
+
+/**
+* This methods are called only from the audio thread.
+* ------------------------------------------------------ */
+
+void DspProxy::setTempo(double tempo)
+{
+        geonkick_set_tempo(geonkickDsp, tempo);
+}
+
+void DspProxy::setKeyPressed(bool b, int note, int velocity)
+{
+        geonkick_key_pressed(geonkickDsp, b, note, velocity);
+}
+
 void DspProxy::process(float** out, size_t offset, size_t size)
 {
         geonkick_audio_process(geonkickDsp, out, offset, size);
+}
+
+/* ------------------------------------------------------ */
+
+double DspProxy::getTempo() const
+{
+        return geonkick_get_tempo(geonkickDsp);
 }
 
 bool DspProxy::enableDistortion(bool enable)

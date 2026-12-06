@@ -38,6 +38,11 @@ class Envelope : public RkObject
  public:
 	using ApplyType = DspProxy::EnvelopeApplyType;
 
+        enum class GridMode : uint8_t {
+                Time   = 0x1,
+                Tempo  = 0x2
+        };
+
         enum class DrawLayer {
                 Axies,
                 Envelope
@@ -109,6 +114,11 @@ class Envelope : public RkObject
         double getTimeOrigin() const;
         void setValueOrigin(double valueOrg);
         double getValueOrigin() const;
+        void setGridMode(GridMode mode);
+        GridMode getGridMode() const;
+        void setTempo(double tempo);
+        void setSnapEnabled(bool enabled);
+        bool isSnapEnabled() const;
 
  protected:
         virtual void pointAddedEvent(const EnvelopePoint &point) = 0;
@@ -117,6 +127,9 @@ class Envelope : public RkObject
         void drawAxies(RkPainter &painter);
         void drawScale(RkPainter &painter);
         void drawTimeScale(RkPainter &painter);
+        void drawTempoScale(RkPainter &painter);
+        double tempoGridDivision(int *denominator = nullptr) const;
+        double snapToGrid(double normalizedTime) const;
         void drawValueScale(RkPainter &painter);
         void drawPoints(RkPainter &painter);
         void drawPoint(RkPainter &painter, const RkPoint &point);
@@ -158,6 +171,9 @@ class Envelope : public RkObject
                 double valueOrigin;
         };
         std::unordered_map<Type, ZoomInfo> zoomInfoMap;
+        GridMode gridMode{GridMode::Time};
+        double tempo{125.0};
+        bool snapEnabled{false};
 };
 
 #endif // GEONKICK_ENVELOPE_H

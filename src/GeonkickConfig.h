@@ -57,6 +57,10 @@ class GeonkickConfig {
         unsigned int getExportNumberOfChannels() const;
         void setBezierMode(bool b = true);
         bool isBezierMode() const;
+        void setSnapModeEnabled(bool b);
+        bool isSnapModeEnabled() const;
+        void setGridTempoMode(bool b);
+        bool isGridTempoMode() const;
         void setKeepInstrumentSettings(bool b);
         bool keepInstrumentSettings() const;
 
@@ -80,6 +84,8 @@ class GeonkickConfig {
         std::string exportFormat;
         unsigned int exportNumberOfChannels;
         bool bezierMode;
+        bool snapModeEnabled;
+        bool gridTempoMode;
         bool keepInstrumentSettingsEnabled;
 };
 

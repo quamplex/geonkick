@@ -43,6 +43,8 @@ GeonkickConfig::GeonkickConfig(bool autosave)
         , exportFormat{Geonkick::defaultExportFormat}
         , exportNumberOfChannels{1}
         , bezierMode {false}
+        , snapModeEnabled{false}
+        , gridTempoMode{false}
         , keepInstrumentSettingsEnabled{false}
 {
         open();
@@ -136,6 +138,10 @@ void GeonkickConfig::loadConfig(const std::string &data)
                         exportNumberOfChannels = m.value.GetInt();
                 if (m.name == "bezierMode" && m.value.IsBool())
                         bezierMode = m.value.GetBool();
+                if (m.name == "snapModeEnabled" && m.value.IsBool())
+                        snapModeEnabled = m.value.GetBool();
+                if (m.name == "gridTempoMode" && m.value.IsBool())
+                        gridTempoMode = m.value.GetBool();
                 if (m.name == "keepInstrumentSettings" && m.value.IsBool())
                         keepInstrumentSettingsEnabled = m.value.GetBool();
         }
@@ -308,6 +314,26 @@ bool GeonkickConfig::isBezierMode() const
         return bezierMode;
 }
 
+void GeonkickConfig::setSnapModeEnabled(bool b)
+{
+        snapModeEnabled = b;
+}
+
+bool GeonkickConfig::isSnapModeEnabled() const
+{
+        return snapModeEnabled;
+}
+
+void GeonkickConfig::setGridTempoMode(bool b)
+{
+        gridTempoMode = b;
+}
+
+bool GeonkickConfig::isGridTempoMode() const
+{
+        return gridTempoMode;
+}
+
 void GeonkickConfig::setKeepInstrumentSettings(bool b)
 {
         keepInstrumentSettingsEnabled = b;
@@ -366,6 +392,10 @@ std::string GeonkickConfig::toJson() const
 
         writer.Key("bezierMode");
         writer.Bool(bezierMode);
+        writer.Key("snapModeEnabled");
+        writer.Bool(snapModeEnabled);
+        writer.Key("gridTempoMode");
+        writer.Bool(gridTempoMode);
         writer.Key("keepInstrumentSettings");
         writer.Bool(keepInstrumentSettingsEnabled);
 

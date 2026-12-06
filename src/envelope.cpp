@@ -24,7 +24,9 @@
 #include "envelope.h"
 #include "globals.h"
 
+#include <cmath>
 #include <iomanip>
+#include <limits>
 
 Envelope::Envelope(const RkRect &area)
         : drawingArea{area}
@@ -929,3 +931,31 @@ double Envelope::getValueOrigin() const
         return res->second.valueOrigin;
 }
 
+void Envelope::setGridMode(GridMode mode)
+{
+        GEONKICK_LOG_INFO("mode:" << (int)mode);
+        gridMode = mode;
+}
+
+Envelope::GridMode Envelope::getGridMode() const
+{
+        return gridMode;
+}
+
+void Envelope::setTempo(double value)
+{
+        GEONKICK_LOG_INFO("tempo:" << (int)tempo);
+        if (std::isfinite(value) && value > 0.0)
+                tempo = value;
+}
+
+void Envelope::setSnapEnabled(bool enabled)
+{
+        GEONKICK_LOG_INFO("snap enabled:" << enabled);
+        snapEnabled = enabled;
+}
+
+bool Envelope::isSnapEnabled() const
+{
+        return snapEnabled;
+}
