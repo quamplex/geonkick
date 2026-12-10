@@ -1,3 +1,10 @@
+## [3.9.2]
+
+### Fixes
+
+- Fix crash when some hosts for VST3 call setupProcessing
+  even after show GUI is called.
+
 ## [3.9.1]
 
 ### Fixes
