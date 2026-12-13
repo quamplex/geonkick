@@ -105,7 +105,6 @@ OscillatorGroupBox::OscillatorGroupBox(GeonkickWidget *parent, OscillatorModel *
           , oscillatorEffects{nullptr}
 {
         setFixedSize(224, 345);
-        setBackgroundColor({0, 0 , 200});
         createWaveFunctionGroupBox();
         createEvelopeGroupBox();
         createEffects();

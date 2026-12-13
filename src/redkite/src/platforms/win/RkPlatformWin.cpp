@@ -233,6 +233,15 @@ static LRESULT CALLBACK RkWindowProc(HWND hWnd, UINT msg, WPARAM wParam, LPARAM 
 
         switch(msg)
         {
+        case WM_SETCURSOR:
+                if (LOWORD(lParam) == HTCLIENT) {
+                        auto systemWindow = eventQueueImpl->getSystemWindow();
+                        if (systemWindow) {
+                                systemWindow->setPointerShape(systemWindow->pointerShape());
+                                return TRUE;
+                        }
+                }
+                break;
         case WM_TIMER:
         {
                 if (wParam == RK_SYSTEM_WINDOW_TIMER_ID)

@@ -118,6 +118,7 @@ private:
         RkWidget *hoverWidget;
         RkWidget *mouseCaptureWidget;
         RkWidget *focusWidget;
+        Rk::PointerShape currentPointerShape;
 };
 
 #endif // RK_SYSTEM_WINDOW_H

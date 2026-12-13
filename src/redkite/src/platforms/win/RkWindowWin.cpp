@@ -314,7 +314,24 @@ bool RkWindowWin::pointerIsOverWindow() const
 
 void RkWindowWin::setPointerShape(Rk::PointerShape shape)
 {
-        // IMPLEMENT
+        if (!isWindowCreated())
+                return;
+
+        HCURSOR cursor = nullptr;
+        switch (shape) {
+        case Rk::PointerShape::Arrow:
+                cursor = LoadCursor(nullptr, IDC_ARROW);
+                break;
+        case Rk::PointerShape::IBeam:
+                cursor = LoadCursor(nullptr, IDC_IBEAM);
+                break;
+        case Rk::PointerShape::PointingHand:
+                cursor = LoadCursor(nullptr, IDC_HAND);
+                break;
+        default:
+                return;
+        }
+        SetCursor(cursor);
 }
 
 void RkWindowWin::setEventQueue(RkEventQueue *queue)
