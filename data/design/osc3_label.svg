@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg
+   width="6.118494mm"
+   height="1.9666589mm"
+   viewBox="0 0 6.118494 1.9666589"
+   version="1.1"
+   id="svg1"
+   inkscape:version="1.4 (e7c3feb100, 2024-10-09)"
+   sodipodi:docname="osc3_label.svg"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <g
+     inkscape:label="Layer 1"
+     inkscape:groupmode="layer"
+     id="layer1"
+     transform="translate(-129.39261,-128.11583)">
+    <text
+       xml:space="preserve"
+       style="font-style:normal;font-variant:normal;font-weight:600;font-stretch:normal;font-size:1.91492px;line-height:1.25;font-family:'URW Gothic L';-inkscape-font-specification:'URW Gothic L Semi-Bold';letter-spacing:0px;word-spacing:0px;display:inline;fill:#8c8c8c;fill-opacity:1;stroke:none;stroke-width:0.074426;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
+       x="135.99031"
+       y="123.87211"
+       transform="scale(0.95403061,1.0481844)"
+       inkscape:export-filename="../../src/resources/osc3_label.png"
+       inkscape:export-xdpi="154"
+       inkscape:export-ydpi="154"><tspan
+         x="135.99031"
+         y="123.87211"
+         style="font-style:normal;font-variant:normal;font-weight:600;font-stretch:normal;font-family:'URW Gothic L';-inkscape-font-specification:'URW Gothic L Semi-Bold';fill:#8c8c8c;fill-opacity:1;stroke:none;stroke-width:0.074426">OSC 3</tspan></text>
+    <rect
+       style="opacity:0;fill:#3e3d3d;fill-opacity:1;stroke:none;stroke-width:0.251882;stroke-linecap:round;stroke-linejoin:round;stroke-opacity:1"
+       width="6.118494"
+       height="1.9666589"
+       x="129.39261"
+       y="128.11583" />
+  </g>
+</svg>

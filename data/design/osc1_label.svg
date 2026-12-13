@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Created with Inkscape (http://www.inkscape.org/) -->
+
+<svg
+   width="6.118494mm"
+   height="1.9666589mm"
+   viewBox="0 0 6.118494 1.9666589"
+   version="1.1"
+   id="svg1"
+   inkscape:version="1.4 (e7c3feb100, 2024-10-09)"
+   sodipodi:docname="osc1_label.svg"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <sodipodi:namedview
+     id="namedview1"
+     pagecolor="#ffffff"
+     bordercolor="#000000"
+     borderopacity="0.25"
+     inkscape:showpageshadow="2"
+     inkscape:pageopacity="0.0"
+     inkscape:pagecheckerboard="0"
+     inkscape:deskcolor="#d1d1d1"
+     inkscape:document-units="mm"
+     inkscape:zoom="23.005387"
+     inkscape:cx="7.1504991"
+     inkscape:cy="11.584243"
+     inkscape:window-width="1920"
+     inkscape:window-height="996"
+     inkscape:window-x="0"
+     inkscape:window-y="28"
+     inkscape:window-maximized="1"
+     inkscape:current-layer="layer1" />
+  <defs
+     id="defs1" />
+  <g
+     inkscape:label="Layer 1"
+     inkscape:groupmode="layer"
+     id="layer1"
+     transform="translate(-129.39261,-128.11583)">
+    <text
+       xml:space="preserve"
+       style="font-style:normal;font-variant:normal;font-weight:600;font-stretch:normal;font-size:1.91492px;line-height:1.25;font-family:'URW Gothic L';-inkscape-font-specification:'URW Gothic L Semi-Bold';letter-spacing:0px;word-spacing:0px;display:inline;fill:#8c8c8c;fill-opacity:1;stroke:none;stroke-width:0.074426;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
+       x="136.1234"
+       y="123.87211"
+       id="text8698-1-8-3-75-9-0-3-2-0-0"
+       transform="scale(0.95403061,1.0481844)"
+       inkscape:export-filename="../../src/resources/osc1_label.png"
+       inkscape:export-xdpi="154"
+       inkscape:export-ydpi="154"><tspan
+         id="tspan8696-01-5-8-3-3-2-2-9-6-2"
+         x="136.1234"
+         y="123.87211"
+         style="font-style:normal;font-variant:normal;font-weight:600;font-stretch:normal;font-family:'URW Gothic L';-inkscape-font-specification:'URW Gothic L Semi-Bold';fill:#8c8c8c;fill-opacity:1;stroke:none;stroke-width:0.074426;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1">OSC 1</tspan></text>
+    <rect
+       style="opacity:0;fill:#3e3d3d;fill-opacity:1;stroke:none;stroke-width:0.251882;stroke-linecap:round;stroke-linejoin:round;stroke-opacity:1"
+       id="rect1"
+       width="6.118494"
+       height="1.9666589"
+       x="129.39261"
+       y="128.11583" />
+  </g>
+</svg>

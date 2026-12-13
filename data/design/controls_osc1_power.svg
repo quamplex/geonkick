@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="16" viewBox="0 0 48 16">
+  <title>Oscillator 1 power button states</title>
+  <g>
+    <path d="M 5.1 5.2 A 4.1 4.1 0 1 0 10.9 5.2 M 8 1.2 V 8"
+          fill="none" stroke="#a0a0a0" stroke-width="1.8" stroke-linecap="round"/>
+  </g>
+  <g transform="translate(16 0)">
+    <path d="M 5.1 5.2 A 4.1 4.1 0 1 0 10.9 5.2 M 8 1.2 V 8"
+          fill="none" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round"/>
+  </g>
+  <g transform="translate(32 0)">
+    <path d="M 5.1 5.2 A 4.1 4.1 0 1 0 10.9 5.2 M 8 1.2 V 8"
+          fill="none" stroke="#c7c7c7" stroke-width="1.8" stroke-linecap="round"/>
+  </g>
+</svg>
