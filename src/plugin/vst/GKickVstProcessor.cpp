@@ -104,6 +104,16 @@ GKickVstProcessor::setupProcessing(Vst::ProcessSetup& setup)
         if (res != kResultTrue)
                 return res;
 
+        /**
+         * Some hosts call setupProcessing even after calling
+         * createView, usually with the same sample rate.
+         * This is a workaround not remove the dsp instance when
+         * the GUI is still using it. This also still perserve the possiblity
+         * for some hosts to redener with different sample rate,
+         * and when GUI is not opened.
+         */
+        if (dspProxy && dspProxy->getSampleRate() == sampleRate)
+                return res;
 
         sampleRate = setup.sampleRate;
         std::unique_ptr<KitState> tempKitState;

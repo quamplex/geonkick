@@ -164,6 +164,11 @@ general_groupbox_label.png
 
 # ==== OSC section ====
 
+wf_bk_hbox.png
+osc1_label.png
+osc2_label.png
+osc3_label.png
+
 hboxbk_ampl_env.png
 knob_50x50.png
 knob_bk_60x60.png
@@ -222,7 +227,6 @@ wave_button_sample.png
 wave_button_sample_active.png
 wave_button_sample_hover.png
 button_browse_sample.png
-wf_bk_hbox.png
 layers_mixer.png
 
 #----- Kit -----

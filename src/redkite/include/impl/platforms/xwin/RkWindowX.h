@@ -80,6 +80,10 @@ class RkWindowX {
         Display *xDisplay;
         int screenNumber;
         Window xWindow;
+        Cursor arrowCursor;
+        Cursor ibeamCursor;
+        Cursor pointingHandCursor;
+        Rk::PointerShape currentPointerShape;
         Atom deleteWindowAtom;
         mutable RkPoint windowPosition;
         mutable RkSize windowSize;

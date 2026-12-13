@@ -57,6 +57,7 @@ RkSystemWindow::RkSystemWindow(RkWidget *widget, const RkNativeWindowInfo* paren
         , hoverWidget{nullptr}
         , mouseCaptureWidget{nullptr}
         , focusWidget{nullptr}
+        , currentPointerShape{Rk::PointerShape::Arrow}
 {
         platformWindow->init();
 }
@@ -217,6 +218,10 @@ RkSystemWindow::WidgetEventList RkSystemWindow::processMouseEvent(const RkMouseE
                 }
         }
 
+        setPointerShape(widgetExists(widget) && widget->isVisible() && widget->isEnabled()
+                        ? widget->pointerShape()
+                        : Rk::PointerShape::Arrow);
+
         if (event->type() == RkEvent::Type::MouseButtonPress
 	    && event->button() != RkMouseEvent::ButtonType::WheelUp
 	    && event->button() != RkMouseEvent::ButtonType::WheelDown)
@@ -315,11 +320,13 @@ bool RkSystemWindow::hasFocus() const
 
 void RkSystemWindow::setPointerShape(Rk::PointerShape shape)
 {
+        currentPointerShape = shape;
+        platformWindow->setPointerShape(shape);
 }
 
 Rk::PointerShape RkSystemWindow::pointerShape() const
 {
-        return Rk::PointerShape::NoShape;
+        return currentPointerShape;
 }
 
 void RkSystemWindow::setScaleFactor(double factor)

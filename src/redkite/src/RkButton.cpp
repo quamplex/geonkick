@@ -30,6 +30,7 @@ RkButton::RkButton(RkWidget *parent)
         : RkWidget(parent, std::make_unique<RkButtonImpl>(this, parent))
         , impl_ptr{static_cast<RkButtonImpl*>(o_ptr.get())}
 {
+        setPointerShape(Rk::PointerShape::PointingHand);
         if (parent)
                 setBackgroundColor(parent->background());
 }

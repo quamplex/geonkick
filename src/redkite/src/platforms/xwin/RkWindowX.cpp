@@ -33,6 +33,10 @@ RkWindowX::RkWindowX(const RkNativeWindowInfo *parent)
          , xDisplay{parent ? parent->display : nullptr}
          , screenNumber{parent ? parent->screenNumber : 0}
          , xWindow{0}
+         , arrowCursor{None}
+         , ibeamCursor{None}
+         , pointingHandCursor{None}
+         , currentPointerShape{Rk::PointerShape::NoShape}
          , winBorderWidth{0}
          , winBorderColor{255, 255, 255}
          , winBackgroundColor{255, 255, 255}
@@ -48,6 +52,10 @@ RkWindowX::RkWindowX(const RkNativeWindowInfo &parent)
         , xDisplay{parent.display}
         , screenNumber{parent.screenNumber}
         , xWindow{0}
+        , arrowCursor{None}
+        , ibeamCursor{None}
+        , pointingHandCursor{None}
+        , currentPointerShape{Rk::PointerShape::NoShape}
         , winBorderWidth{0}
         , winBorderColor{255, 255, 255}
         , winBackgroundColor{255, 255, 255}
@@ -64,6 +72,12 @@ RkWindowX::~RkWindowX()
         if (xDisplay) {
                 freeCanvasInfo();
                 XDestroyWindow(xDisplay, xWindow);
+                if (arrowCursor != None)
+                        XFreeCursor(xDisplay, arrowCursor);
+                if (ibeamCursor != None)
+                        XFreeCursor(xDisplay, ibeamCursor);
+                if (pointingHandCursor != None)
+                        XFreeCursor(xDisplay, pointingHandCursor);
                 if (!hasParent())
                         XCloseDisplay(xDisplay);
         }
@@ -376,19 +390,34 @@ void RkWindowX::setPointerShape(Rk::PointerShape shape)
         if (!isWindowCreated())
                 return;
 
-        Cursor pointer;
+        if (currentPointerShape == shape)
+                return;
+
+        Cursor *cursor = nullptr;
+        unsigned int cursorShape = 0;
         switch (shape)
         {
         case Rk::PointerShape::Arrow:
-                pointer = XCreateFontCursor(display(), XC_arrow);
+                cursor = &arrowCursor;
+                cursorShape = XC_arrow;
         break;
         case Rk::PointerShape::IBeam:
-                pointer = XCreateFontCursor(display(), XC_xterm);
+                cursor = &ibeamCursor;
+                cursorShape = XC_xterm;
+        break;
+        case Rk::PointerShape::PointingHand:
+                cursor = &pointingHandCursor;
+                cursorShape = XC_hand2;
         break;
         default:
                 return;
         };
-        XDefineCursor(display(), xWindow, pointer);
+        if (*cursor == None)
+                *cursor = XCreateFontCursor(display(), cursorShape);
+        if (*cursor != None) {
+                XDefineCursor(display(), xWindow, *cursor);
+                currentPointerShape = shape;
+        }
 }
 
 bool RkWindowX::pointerIsOverWindow() const

@@ -70,7 +70,6 @@ bool RkWindowWin::hasParent() const
 bool RkWindowWin::init()
 {
         RK_LOG_DEBUG("hasParent(): " << hasParent());
-        auto name = hasParent() ? parentWindowInfo.className : rk_win_api_class_name();
         auto className = hasParent() ? parentWindowInfo.className : rk_win_api_class_name();
         RK_LOG_DEBUG("className: " << className);
         auto winStyle = hasParent() ? (WS_CHILD | WS_CLIPCHILDREN | WS_VISIBLE) : (WS_OVERLAPPEDWINDOW | WS_CLIPCHILDREN);
@@ -139,6 +138,20 @@ void RkWindowWin::setTitle(const std::string &title)
 {
         if (isWindowCreated() && !title.empty())
                 SetWindowTextA(windowHandle.id, title.c_str());
+}
+
+std::string RkWindowWin::getTitle() const
+{
+        if (!isWindowCreated())
+                return std::string();
+
+        int len = GetWindowTextLengthA(windowHandle.id);
+        std::string title(len + 1, '\0');
+        GetWindowTextA(windowHandle.id, title.data(), len + 1);
+
+	title.resize(len);
+
+        return title;
 }
 
 bool RkWindowWin::isWindowCreated() const
@@ -301,7 +314,24 @@ bool RkWindowWin::pointerIsOverWindow() const
 
 void RkWindowWin::setPointerShape(Rk::PointerShape shape)
 {
-        // IMPLEMENT
+        if (!isWindowCreated())
+                return;
+
+        HCURSOR cursor = nullptr;
+        switch (shape) {
+        case Rk::PointerShape::Arrow:
+                cursor = LoadCursor(nullptr, IDC_ARROW);
+                break;
+        case Rk::PointerShape::IBeam:
+                cursor = LoadCursor(nullptr, IDC_IBEAM);
+                break;
+        case Rk::PointerShape::PointingHand:
+                cursor = LoadCursor(nullptr, IDC_HAND);
+                break;
+        default:
+                return;
+        }
+        SetCursor(cursor);
 }
 
 void RkWindowWin::setEventQueue(RkEventQueue *queue)

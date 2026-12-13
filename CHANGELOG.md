@@ -8,6 +8,21 @@
 
 - Move reset button at the end of the topabar to avoid accidental pressing.
 
+## [3.9.2]
+
+### Fixes
+
+- Fix crash when some hosts for VST3 call setupProcessing
+  even after show GUI is called.
+
+## [3.9.1]
+
+### Fixes
+
+- Fix feedback loop between UI and DSP for some cases
+- Fix oscillator phase knob
+- Main window title and X11 class name
+
 ## [3.9.0]
 
 ### Features

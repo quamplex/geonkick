@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Created with Inkscape (http://www.inkscape.org/) -->
+
+<svg
+   width="22.688225mm"
+   height="8.6092768mm"
+   viewBox="0 0 22.688225 8.6092768"
+   version="1.1"
+   id="svg1"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <defs
+     id="defs1" />
+  <g
+     id="layer1"
+     transform="translate(-89.122672,-133.62053)">
+    <rect
+       ry="0.68421245"
+       rx="0.68421245"
+       style="display:inline;fill:#3e3d3d;fill-opacity:1;stroke:#373636;stroke-width:0.0832244;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
+       id="rect4510-9-0-8-0-5-1-4-1-1-1-3-9-2-6-0-9-5"
+       width="22.605"
+       height="8.5260525"
+       x="89.164284"
+       y="133.66214" />
+    <rect
+       style="display:inline;fill:#464444;fill-opacity:1;stroke:#373636;stroke-width:0.0719498;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
+       id="rect4510-9-0-8-0-5-1-4-1-1-1-3-9-2-6-0-9-5-2"
+       width="22.607641"
+       height="6.3717194"
+       x="89.162971"
+       y="135.81889" />
+    <text
+       xml:space="preserve"
+       style="font-style:normal;font-variant:normal;font-weight:600;font-stretch:normal;font-size:1.33957px;line-height:1.25;font-family:'URW Gothic L';-inkscape-font-specification:'URW Gothic L Semi-Bold';letter-spacing:0px;word-spacing:0px;display:inline;fill:#cdcfcf;fill-opacity:1;stroke:none;stroke-width:0.0520641;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
+       x="94.298065"
+       y="129.03154"
+       id="text8698-1-8-3-75-9-0-3-2-0-0"
+       transform="scale(0.95403061,1.0481844)"><tspan
+         id="tspan8696-01-5-8-3-3-2-2-9-6-2"
+         x="94.298065"
+         y="129.03154"
+         style="font-style:normal;font-variant:normal;font-weight:600;font-stretch:normal;font-family:'URW Gothic L';-inkscape-font-specification:'URW Gothic L Semi-Bold';fill:#cdcfcf;fill-opacity:1;stroke:none;stroke-width:0.0520641;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1">OSC 1</tspan></text>
+  </g>
+</svg>
