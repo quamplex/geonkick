@@ -134,9 +134,8 @@ void OscillatorGroupBox::createWaveFunctionGroupBox()
         waveFunctionHBox->show();
 
         oscillatorCheckbox = new GeonkickButton(waveFunctionHBox);
-        oscillatorCheckbox->hide();
         oscillatorCheckbox->setCheckable(true);
-        oscillatorCheckbox->setFixedSize(16, 16);
+        oscillatorCheckbox->setFixedSize(24, 16);
         oscillatorCheckbox->setBackgroundColor(62, 61, 61);
         oscillatorCheckbox->setPosition(waveFunctionHBox->width() - oscillatorCheckbox->width() - 5, 2);
         if (oscillator->type() == OscillatorModel::Type::Oscillator1) {
@@ -205,6 +204,7 @@ void OscillatorGroupBox::createWaveFunctionGroupBox()
                                                      RK_IMAGE_RC(controls_osc3_hover)),
                                              RkButton::State::PressedHover);
         }
+        oscillatorCheckbox->show();
         RK_ACT_BIND(oscillatorCheckbox, toggled, RK_ACT_ARGS(bool b), oscillator, enable(b));
 
         sineButton = new GeonkickButton(waveFunctionHBox);
