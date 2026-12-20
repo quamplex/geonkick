@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="156" height="54" viewBox="0 0 156 54">
+  <title>Wave function icons: unselected, hover, selected</title>
+  <g fill="#4d5050">
+    <rect width="26" height="18" rx="2"/>
+    <rect x="26" width="26" height="18" rx="2"/>
+    <rect x="52" width="26" height="18" rx="2"/>
+    <rect x="78" width="26" height="18" rx="2"/>
+    <rect x="104" width="26" height="18" rx="2"/>
+    <rect x="130" width="26" height="18" rx="2"/>
+  </g>
+  <g fill="none" stroke="#a0a0a0" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M 6 9 C 8 3 10 3 13 9 S 18 15 20 9"/>
+    <path d="M 32 13 H 36 V 5 H 42 V 13 H 48 V 5"/>
+    <path d="M 58 13 L 62 5 L 66 13 L 70 5 L 74 13"/>
+    <path d="M 84 13 L 90 5 V 13 L 96 5 V 13 L 102 5"/>
+    <path d="M 110 9 L 112 5 L 114 12 L 116 6 L 118 13 L 120 4 L 122 10 L 124 6 L 126 9"/>
+    <path d="M 137 4 H 143 L 147 8 V 14 H 137 Z M 143 4 V 8 H 147"/>
+    <path d="M 139 10 V 11 M 141 8 V 12 M 143 9 V 11 M 145 7 V 13"/>
+  </g>
+  <g transform="translate(0 18)" fill="#565959">
+    <rect width="26" height="18" rx="2"/>
+    <rect x="26" width="26" height="18" rx="2"/>
+    <rect x="52" width="26" height="18" rx="2"/>
+    <rect x="78" width="26" height="18" rx="2"/>
+    <rect x="104" width="26" height="18" rx="2"/>
+    <rect x="130" width="26" height="18" rx="2"/>
+  </g>
+  <g transform="translate(0 18)" fill="none" stroke="#c7c7c7" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M 6 9 C 8 3 10 3 13 9 S 18 15 20 9"/>
+    <path d="M 32 13 H 36 V 5 H 42 V 13 H 48 V 5"/>
+    <path d="M 58 13 L 62 5 L 66 13 L 70 5 L 74 13"/>
+    <path d="M 84 13 L 90 5 V 13 L 96 5 V 13 L 102 5"/>
+    <path d="M 110 9 L 112 5 L 114 12 L 116 6 L 118 13 L 120 4 L 122 10 L 124 6 L 126 9"/>
+    <path d="M 137 4 H 143 L 147 8 V 14 H 137 Z M 143 4 V 8 H 147"/>
+    <path d="M 139 10 V 11 M 141 8 V 12 M 143 9 V 11 M 145 7 V 13"/>
+  </g>
+  <g transform="translate(0 36)" fill="#606363">
+    <rect width="26" height="18" rx="2"/>
+    <rect x="26" width="26" height="18" rx="2"/>
+    <rect x="52" width="26" height="18" rx="2"/>
+    <rect x="78" width="26" height="18" rx="2"/>
+    <rect x="104" width="26" height="18" rx="2"/>
+    <rect x="130" width="26" height="18" rx="2"/>
+  </g>
+  <g transform="translate(0 36)" fill="none" stroke="#ffffff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M 6 9 C 8 3 10 3 13 9 S 18 15 20 9"/>
+    <path d="M 32 13 H 36 V 5 H 42 V 13 H 48 V 5"/>
+    <path d="M 58 13 L 62 5 L 66 13 L 70 5 L 74 13"/>
+    <path d="M 84 13 L 90 5 V 13 L 96 5 V 13 L 102 5"/>
+    <path d="M 110 9 L 112 5 L 114 12 L 116 6 L 118 13 L 120 4 L 122 10 L 124 6 L 126 9"/>
+    <path d="M 137 4 H 143 L 147 8 V 14 H 137 Z M 143 4 V 8 H 147"/>
+    <path d="M 139 10 V 11 M 141 8 V 12 M 143 9 V 11 M 145 7 V 13"/>
+  </g>
+</svg>

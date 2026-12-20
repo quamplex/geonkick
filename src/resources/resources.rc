@@ -105,6 +105,9 @@ controls_osc2_off.png
 controls_osc3_on.png
 controls_osc3_hover.png
 controls_osc3_off.png
+oscillator_power_on.png
+oscillator_power_hover.png
+oscillator_power_off.png
 fm_radio.png
 fm_radio_hover.png
 fm_radio_active.png

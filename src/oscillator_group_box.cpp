@@ -37,15 +37,9 @@ RK_DECLARE_IMAGE_RC(wf_bk_hbox);
 RK_DECLARE_IMAGE_RC(osc1_label);
 RK_DECLARE_IMAGE_RC(osc2_label);
 RK_DECLARE_IMAGE_RC(osc3_label);
-RK_DECLARE_IMAGE_RC(controls_osc1_on);
-RK_DECLARE_IMAGE_RC(controls_osc1_hover);
-RK_DECLARE_IMAGE_RC(controls_osc1_off);
-RK_DECLARE_IMAGE_RC(controls_osc2_on);
-RK_DECLARE_IMAGE_RC(controls_osc2_hover);
-RK_DECLARE_IMAGE_RC(controls_osc2_off);
-RK_DECLARE_IMAGE_RC(controls_osc3_on);
-RK_DECLARE_IMAGE_RC(controls_osc3_hover);
-RK_DECLARE_IMAGE_RC(controls_osc3_off);
+RK_DECLARE_IMAGE_RC(oscillator_power_on);
+RK_DECLARE_IMAGE_RC(oscillator_power_hover);
+RK_DECLARE_IMAGE_RC(oscillator_power_off);
 RK_DECLARE_IMAGE_RC(fm_radio);
 RK_DECLARE_IMAGE_RC(fm_radio_hover);
 RK_DECLARE_IMAGE_RC(fm_radio_active);
@@ -142,36 +136,29 @@ void OscillatorGroupBox::createWaveFunctionGroupBox()
 
         oscillatorCheckbox = new GeonkickButton(waveFunctionHBox);
         oscillatorCheckbox->setCheckable(true);
-<<<<<<< HEAD
-        oscillatorCheckbox->setFixedSize(69, 21);
-        oscillatorCheckbox->setPosition((waveFunctionHBox->width() - oscillatorCheckbox->width()) / 2, 0);
-        if (oscillatorModel->type() == OscillatorModel::Type::Oscillator1) {
-=======
-        oscillatorCheckbox->setFixedSize(24, 16);
-        oscillatorCheckbox->setBackgroundColor(62, 61, 61);
+        oscillatorCheckbox->setFixedSize(36, 16);
         oscillatorCheckbox->setPosition(waveFunctionHBox->width() - oscillatorCheckbox->width() - 5, 2);
-        if (oscillator->type() == OscillatorModel::Type::Oscillator1) {
-                auto oscLabel = new RkLabel(waveFunctionHBox, RK_RC_IMAGE(osc1_label));
+        RkLabel *oscLabel = nullptr;
+        if (oscillatorModel->type() == OscillatorModel::Type::Oscillator1) {
+                oscLabel = new RkLabel(waveFunctionHBox, RK_RC_IMAGE(osc1_label));
                 oscLabel->setBackgroundColor(62, 61, 61);
                 oscLabel->setPosition(10, 5);
                 oscLabel->show();
->>>>>>> main
                 oscillatorCheckbox->setImage(RkImage(oscillatorCheckbox->size(),
-                                                     RK_IMAGE_RC(controls_osc1_on)),
+                                                     RK_IMAGE_RC(oscillator_power_on)),
                                              RkButton::State::Pressed);
                 oscillatorCheckbox->setImage(RkImage(oscillatorCheckbox->size(),
-                                                     RK_IMAGE_RC(controls_osc1_off)),
+                                                     RK_IMAGE_RC(oscillator_power_off)),
                                              RkButton::State::Unpressed);
                 oscillatorCheckbox->setImage(RkImage(oscillatorCheckbox->size(),
-                                                     RK_IMAGE_RC(controls_osc1_hover)),
+                                                     RK_IMAGE_RC(oscillator_power_hover)),
                                              RkButton::State::UnpressedHover);
                 oscillatorCheckbox->setImage(RkImage(oscillatorCheckbox->size(),
-                                                     RK_IMAGE_RC(controls_osc1_hover)),
+                                                     RK_IMAGE_RC(oscillator_power_hover)),
                                              RkButton::State::PressedHover);
                 fmCheckbox = new GeonkickButton(waveFunctionHBox);
                 fmCheckbox->setCheckable(true);
-                fmCheckbox->setPosition(20, 9);
-                fmCheckbox->setFixedSize(26, 18);
+                fmCheckbox->setFixedSize(48, 18);
                 fmCheckbox->setImage(RkImage(fmCheckbox->size(), RK_IMAGE_RC(fm_radio_active)),
                                      RkButton::State::Pressed);
                 fmCheckbox->setImage(RkImage(fmCheckbox->size(), RK_IMAGE_RC(fm_radio)),
@@ -180,50 +167,44 @@ void OscillatorGroupBox::createWaveFunctionGroupBox()
                                      RkButton::State::UnpressedHover);
                 fmCheckbox->setImage(RkImage(fmCheckbox->size(), RK_IMAGE_RC(fm_radio_hover)),
                                      RkButton::State::PressedHover);
-<<<<<<< HEAD
-                fmCheckbox->show();
+                fmCheckbox->setBackgroundColor(oscLabel->background());
                 RK_ACT_BIND(fmCheckbox, toggled, RK_ACT_ARGS(bool b), oscillatorModel, setAsFm(b));
         } else if (oscillatorModel->type() == OscillatorModel::Type::Oscillator2) {
-=======
-                fmCheckbox->hide();
-                RK_ACT_BIND(fmCheckbox, toggled, RK_ACT_ARGS(bool b), oscillator, setAsFm(b));
-        } else if (oscillator->type() == OscillatorModel::Type::Oscillator2) {
-                auto oscLabel = new RkLabel(waveFunctionHBox, RK_RC_IMAGE(osc2_label));
+                oscLabel = new RkLabel(waveFunctionHBox, RK_RC_IMAGE(osc2_label));
                 oscLabel->setBackgroundColor(62, 61, 61);
                 oscLabel->setPosition(10, 5);
                 oscLabel->show();
->>>>>>> main
                 oscillatorCheckbox->setImage(RkImage(oscillatorCheckbox->size(),
-                                                     RK_IMAGE_RC(controls_osc2_on)),
+                                                     RK_IMAGE_RC(oscillator_power_on)),
                                              RkButton::State::Pressed);
                 oscillatorCheckbox->setImage(RkImage(oscillatorCheckbox->size(),
-                                                     RK_IMAGE_RC(controls_osc2_off)),
+                                                     RK_IMAGE_RC(oscillator_power_off)),
                                              RkButton::State::Unpressed);
                 oscillatorCheckbox->setImage(RkImage(oscillatorCheckbox->size(),
-                                                     RK_IMAGE_RC(controls_osc2_hover)),
+                                                     RK_IMAGE_RC(oscillator_power_hover)),
                                              RkButton::State::UnpressedHover);
                 oscillatorCheckbox->setImage(RkImage(oscillatorCheckbox->size(),
-                                                     RK_IMAGE_RC(controls_osc2_hover)),
+                                                     RK_IMAGE_RC(oscillator_power_hover)),
                                              RkButton::State::PressedHover);
         } else {
-                auto oscLabel = new RkLabel(waveFunctionHBox, RK_RC_IMAGE(osc3_label));
+                oscLabel = new RkLabel(waveFunctionHBox, RK_RC_IMAGE(osc3_label));
                 oscLabel->setBackgroundColor(62, 61, 61);
                 oscLabel->setPosition(10, 5);
                 oscLabel->show();
                 oscillatorCheckbox->setImage(RkImage(oscillatorCheckbox->size(),
-                                                     RK_IMAGE_RC(controls_osc3_on)),
+                                                     RK_IMAGE_RC(oscillator_power_on)),
                                              RkButton::State::Pressed);
                 oscillatorCheckbox->setImage(RkImage(oscillatorCheckbox->size(),
-                                                     RK_IMAGE_RC(controls_osc3_off)),
+                                                     RK_IMAGE_RC(oscillator_power_off)),
                                              RkButton::State::Unpressed);
                 oscillatorCheckbox->setImage(RkImage(oscillatorCheckbox->size(),
-                                                     RK_IMAGE_RC(controls_osc3_hover)),
+                                                     RK_IMAGE_RC(oscillator_power_hover)),
                                              RkButton::State::UnpressedHover);
                 oscillatorCheckbox->setImage(RkImage(oscillatorCheckbox->size(),
-                                                     RK_IMAGE_RC(controls_osc3_hover)),
+                                                     RK_IMAGE_RC(oscillator_power_hover)),
                                              RkButton::State::PressedHover);
         }
-<<<<<<< HEAD
+        oscillatorCheckbox->setBackgroundColor(oscLabel->background());
 
         RK_ACT_BIND(oscillatorCheckbox,
                     toggled,
@@ -233,10 +214,9 @@ void OscillatorGroupBox::createWaveFunctionGroupBox()
 
         auto copyOscButton = new GeonkickButton(waveFunctionHBox);
         copyOscButton->setType(RkButton::ButtonType::ButtonPush);
-        copyOscButton->setPosition(oscillatorCheckbox->x()
-                                   + oscillatorCheckbox->width() + 20, 1);
         copyOscButton->setImage(RK_RC_IMAGE(copy_button_small),
                                 RkButton::State::Unpressed);
+        copyOscButton->setPosition(oscLabel->x() + oscLabel->width() + 5, 1);
         copyOscButton->setImage(RK_RC_IMAGE(copy_button_small_hover),
                                 RkButton::State::UnpressedHover);
         copyOscButton->setImage(RK_RC_IMAGE(copy_button_small_hover),
@@ -266,10 +246,14 @@ void OscillatorGroupBox::createWaveFunctionGroupBox()
                     RK_ACT_ARGS(),
                     oscillatorModel,
                     paste());
-=======
+
+        if (fmCheckbox) {
+                fmCheckbox->setPosition(pasteOscButton->x() + pasteOscButton->width() + 5,
+                                        pasteOscButton->y());
+                fmCheckbox->show();
+        }
+
         oscillatorCheckbox->show();
-        RK_ACT_BIND(oscillatorCheckbox, toggled, RK_ACT_ARGS(bool b), oscillator, enable(b));
->>>>>>> main
 
         sineButton = new GeonkickButton(waveFunctionHBox);
         sineButton->setBackgroundColor(waveFunctionHBox->background());
