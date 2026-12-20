@@ -158,7 +158,7 @@ void OscillatorGroupBox::createWaveFunctionGroupBox()
                                              RkButton::State::PressedHover);
                 fmCheckbox = new GeonkickButton(waveFunctionHBox);
                 fmCheckbox->setCheckable(true);
-                fmCheckbox->setFixedSize(48, 18);
+                fmCheckbox->setFixedSize(26, 18);
                 fmCheckbox->setImage(RkImage(fmCheckbox->size(), RK_IMAGE_RC(fm_radio_active)),
                                      RkButton::State::Pressed);
                 fmCheckbox->setImage(RkImage(fmCheckbox->size(), RK_IMAGE_RC(fm_radio)),
@@ -216,7 +216,8 @@ void OscillatorGroupBox::createWaveFunctionGroupBox()
         copyOscButton->setType(RkButton::ButtonType::ButtonPush);
         copyOscButton->setImage(RK_RC_IMAGE(copy_button_small),
                                 RkButton::State::Unpressed);
-        copyOscButton->setPosition(oscLabel->x() + oscLabel->width() + 5, 1);
+        copyOscButton->setPosition(oscLabel->x() + oscLabel->width() + 5,
+                                  oscLabel->y() + (oscLabel->height() - copyOscButton->height()) / 2);
         copyOscButton->setImage(RK_RC_IMAGE(copy_button_small_hover),
                                 RkButton::State::UnpressedHover);
         copyOscButton->setImage(RK_RC_IMAGE(copy_button_small_hover),
@@ -231,10 +232,10 @@ void OscillatorGroupBox::createWaveFunctionGroupBox()
 
         auto pasteOscButton = new GeonkickButton(waveFunctionHBox);
         pasteOscButton->setType(RkButton::ButtonType::ButtonPush);
-        pasteOscButton->setPosition(copyOscButton->x() + copyOscButton->width() + 3,
-                                    copyOscButton->y());
         pasteOscButton->setImage(RK_RC_IMAGE(paste_button_small),
                                 RkButton::State::Unpressed);
+        pasteOscButton->setPosition(copyOscButton->x() + copyOscButton->width() + 3,
+                                    copyOscButton->y());
         pasteOscButton->setImage(RK_RC_IMAGE(paste_button_small_hover),
                                 RkButton::State::UnpressedHover);
         pasteOscButton->setImage(RK_RC_IMAGE(paste_button_small_hover),
@@ -249,7 +250,7 @@ void OscillatorGroupBox::createWaveFunctionGroupBox()
 
         if (fmCheckbox) {
                 fmCheckbox->setPosition(pasteOscButton->x() + pasteOscButton->width() + 5,
-                                        pasteOscButton->y());
+                                        oscLabel->y() + (oscLabel->height() - fmCheckbox->height()) / 2);
                 fmCheckbox->show();
         }
 
