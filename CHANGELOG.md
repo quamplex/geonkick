@@ -1,3 +1,9 @@
+## [3.9.3]
+
+### Fixes
+
+- VST3 plugin: Fix crash when accessing events in some hosts
+
 ## [3.9.2]
 
 ### Fixes
