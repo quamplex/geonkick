@@ -173,10 +173,10 @@ GKickVstProcessor::process(Vst::ProcessData& data)
         }
 
         auto events = data.inputEvents;
-        auto nEvents = events->getEventCount();
+        auto nEvents = events ? events->getEventCount() : 0;
         auto eventIndex = 0;
         Vst::Event event;
-        auto res = events->getEvent(eventIndex, event);
+        auto res = events ? events->getEvent(eventIndex, event) : static_cast<tresult>(kResultFalse);
         size_t offset = 0;
         size_t currentFrame = 0;
         while (res == kResultOk && eventIndex < nEvents) {
